@@ -1,6 +1,7 @@
 import type { LucideIcon } from '@lucide/svelte';
 
 import url from '../routes/(modes)/[[mode=url]]/route.ts';
+import calendar from '../routes/(modes)/calendar/route.ts';
 import contact from '../routes/(modes)/contact/route.ts';
 import email from '../routes/(modes)/email/route.ts';
 import phone from '../routes/(modes)/phone/route.ts';
@@ -31,6 +32,7 @@ export const MODES: ModeConfig[] = [
   sms,
   wifi,
   contact,
+  calendar,
 ];
 
 /** The mode served at `pathname`, matching its canonical path or an alias. */
