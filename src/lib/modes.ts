@@ -7,6 +7,7 @@ import email from '../routes/(modes)/email/route.ts';
 import phone from '../routes/(modes)/phone/route.ts';
 import sms from '../routes/(modes)/sms/route.ts';
 import text from '../routes/(modes)/text/route.ts';
+import whatsapp from '../routes/(modes)/whatsapp/route.ts';
 import wifi from '../routes/(modes)/wifi/route.ts';
 
 /**
@@ -30,6 +31,7 @@ export const MODES: ModeConfig[] = [
   email,
   phone,
   sms,
+  whatsapp,
   wifi,
   contact,
   calendar,
