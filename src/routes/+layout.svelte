@@ -2,7 +2,7 @@
   import '../app.css';
 
   import rubik from '#lib/assets/fonts/rubik-latin-wght-normal.woff2?url';
-  import NavBar from '#lib/components/layout/NavBar.svelte';
+  import Header from '#lib/components/layout/Header.svelte';
 
   let { children } = $props();
 </script>
@@ -18,7 +18,7 @@
 </svelte:head>
 
 <header>
-  <NavBar />
+  <Header />
 </header>
 
 <main>

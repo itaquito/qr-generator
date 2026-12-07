@@ -36,7 +36,7 @@
       autocomplete="off"
       maxlength="9"
       class={[
-        'w-24 rounded-l-sm border-2 border-border bg-white px-2 shadow-sm transition-colors outline-none focus:border-primary',
+        'w-24 rounded-l-sm border-2 border-border bg-white px-2 transition-colors outline-none focus:border-primary',
         !HEX_COLOR.test(draft) && 'border-red-500 focus:border-red-500',
       ]}
       value={draft}
@@ -49,7 +49,7 @@
     <input
       type="color"
       aria-label="{label} swatch"
-      class="h-auto w-10 cursor-pointer rounded-r-sm border-2 border-l-0 border-border bg-white shadow-sm"
+      class="h-auto w-10 cursor-pointer rounded-r-sm border-2 border-l-0 border-border bg-white"
       value={swatch}
       oninput={(e) => (value = e.currentTarget.value)}
     />

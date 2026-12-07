@@ -1,7 +1,7 @@
 <script lang="ts">
   import { page } from '$app/state';
 
-  import ModeNav from '#lib/components/layout/ModeNav.svelte';
+  import NavBar from '#lib/components/layout/NavBar.svelte';
   import ColorParameter from '#lib/components/parameters/ColorParameter.svelte';
   import ErrorCorrectionParameter from '#lib/components/parameters/ErrorCorrectionParameter.svelte';
   import SizeParameter from '#lib/components/parameters/SizeParameter.svelte';
@@ -25,12 +25,12 @@
 
 <!--
   Mobile: navigation, form, preview, settings (stacked).
-  Desktop: navigation | form + settings | sticky preview.
+  Desktop: sticky navigation | form + settings | sticky preview.
 -->
 <div
   class="grid grid-cols-1 gap-4 px-4 py-6 sm:px-6 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:items-start lg:px-12"
 >
-  <ModeNav class="lg:row-span-2 lg:self-stretch" />
+  <NavBar class="lg:sticky lg:top-4 lg:row-span-2" />
 
   <Panel
     level="h2"

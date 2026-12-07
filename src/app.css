@@ -16,7 +16,7 @@
 @theme {
   --font-sans: 'Rubik', ui-sans-serif, system-ui, sans-serif;
 
-  --color-primary: var(--color-indigo-600);
+  --color-primary: var(--color-indigo-500);
   --color-background: var(--color-slate-50);
-  --color-border: var(--color-indigo-300);
+  --color-border: var(--color-indigo-100);
 }

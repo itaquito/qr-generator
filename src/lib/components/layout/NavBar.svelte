@@ -1,32 +1,41 @@
 <script lang="ts">
-  import { QrCode } from '@lucide/svelte';
+  import { page } from '$app/state';
 
-  import GitHub from '../icons/GitHub.svelte';
+  import { findMode, MODES } from '../../modes.ts';
+
+  let { class: className }: { class?: string } = $props();
+
+  const currentMode = $derived(findMode(page.url.pathname));
+
+  // On small screens the tabs scroll horizontally; keep the active one visible.
+  function revealWhenCurrent(current: boolean) {
+    return (element: HTMLElement) => {
+      if (current)
+        element.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    };
+  }
 </script>
 
-<nav
-  class="flex w-full items-center justify-between gap-4 bg-white px-4 py-4 shadow-sm sm:px-6 lg:px-12"
->
-  <a href="/" class="flex items-center">
-    <QrCode class="mr-2 size-12.5 shrink-0" aria-hidden="true" />
-    <div>
-      <h1 class="text-2xl font-bold text-primary sm:text-3xl">
-        QR Code Generator
-      </h1>
-      <p class="text-sm sm:text-base">
-        Free, simple, no ads, no trackers, open source and everything runs on
-        your browser.
-      </p>
-    </div>
-  </a>
-
-  <a
-    href="https://github.com/itaquito/qr-generator"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Source code on GitHub"
-    class="shrink-0 transition-colors hover:text-primary"
-  >
-    <GitHub class="size-6.25" />
-  </a>
+<nav aria-label="QR code type" class={['bg-white shadow-sm', className]}>
+  <ul class="flex overflow-x-auto lg:flex-col">
+    {#each MODES as mode (mode.href)}
+      {@const current = mode === currentMode}
+      <li class="shrink-0" {@attach revealWhenCurrent(current)}>
+        <a
+          href={mode.href}
+          title={mode.description}
+          aria-current={current ? 'page' : undefined}
+          class={[
+            'flex items-center border-b-4 px-4 py-3 transition-colors lg:border-b-0 lg:border-l-4 lg:px-6 lg:py-4',
+            current
+              ? 'border-primary text-primary'
+              : 'border-transparent hover:border-indigo-100',
+          ]}
+        >
+          <mode.icon class="mr-2 size-6 shrink-0" aria-hidden="true" />
+          {mode.name}
+        </a>
+      </li>
+    {/each}
+  </ul>
 </nav>

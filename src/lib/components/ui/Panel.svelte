@@ -32,7 +32,9 @@
       <Icon class="mr-2 size-7.5 shrink-0 text-primary" aria-hidden="true" />
       {title}
     </svelte:element>
-    <p class="sm:text-justify">{description}</p>
+    <p class={level === 'h3' ? 'text-justify text-sm' : 'sm:text-justify'}>
+      {description}
+    </p>
   </div>
 
   {@render children()}
