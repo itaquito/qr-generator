@@ -7,4 +7,4 @@ export const escapeMeCard = (value: string) =>
  * lines, where backslashes, semicolons, commas and newlines are special.
  */
 export const escapeVText = (value: string) =>
-  value.replace(/[\\;,]/g, '\\$&').replace(/\r?\n/g, '\\n');
+  value.replace(/[\\;,]/g, '\\$&').replace(/\r\n?|\n/g, '\\n');

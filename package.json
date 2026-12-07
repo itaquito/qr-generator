@@ -10,7 +10,7 @@
     "dev": "vite dev",
     "build": "vite build",
     "preview": "vite preview",
-    "deploy": "npm run build && cf deploy ./build",
+    "deploy": "npm test && npm run build && cf deploy ./build",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json && tsc -p src/service-worker/tsconfig.json --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
