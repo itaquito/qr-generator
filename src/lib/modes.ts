@@ -3,6 +3,7 @@ import type { LucideIcon } from '@lucide/svelte';
 import url from '../routes/(modes)/[[mode=url]]/route.ts';
 import contact from '../routes/(modes)/contact/route.ts';
 import email from '../routes/(modes)/email/route.ts';
+import phone from '../routes/(modes)/phone/route.ts';
 import text from '../routes/(modes)/text/route.ts';
 import wifi from '../routes/(modes)/wifi/route.ts';
 
@@ -21,7 +22,7 @@ export interface ModeConfig {
 }
 
 /** Every QR code type, in navigation order. */
-export const MODES: ModeConfig[] = [url, text, email, wifi, contact];
+export const MODES: ModeConfig[] = [url, text, email, phone, wifi, contact];
 
 /** The mode served at `pathname`, matching its canonical path or an alias. */
 export function findMode(pathname: string): ModeConfig | undefined {
